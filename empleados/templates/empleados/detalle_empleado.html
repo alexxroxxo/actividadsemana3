@@ -1,0 +1,52 @@
+{% extends 'empleados/base.html' %}
+
+{% block content %}
+<h2>Detalle del Empleado</h2>
+
+{% if empleado %}
+    <table>
+        <tr>
+            <th>Campo</th>
+            <th>Valor</th>
+        </tr>
+        <tr>
+            <td><strong>Nombre</strong></td>
+            <td>{{ empleado.nombre }}</td>
+        </tr>
+        <tr>
+            <td><strong>Apellido</strong></td>
+            <td>{{ empleado.apellido }}</td>
+        </tr>
+        <tr>
+            <td><strong>Cédula</strong></td>
+            <td>{{ empleado.cedula }}</td>
+        </tr>
+        <tr>
+            <td><strong>Email</strong></td>
+            <td>{{ empleado.email|default:"No registrado" }}</td>
+        </tr>
+        <tr>
+            <td><strong>Teléfono</strong></td>
+            <td>{{ empleado.telefono|default:"No registrado" }}</td>
+        </tr>
+        <tr>
+            <td><strong>Fecha de Contratación</strong></td>
+            <td>{{ empleado.fecha_contratacion }}</td>
+        </tr>
+        <tr>
+            <td><strong>Cargo</strong></td>
+            <td>{{ empleado.cargo.nombre }}</td>
+        </tr>
+        <tr>
+            <td><strong>Estado</strong></td>
+            <td>{% if empleado.activo %}Activo{% else %}Inactivo{% endif %}</td>
+        </tr>
+    </table>
+    
+    <p style="margin-top: 20px;">
+        <a href="/">Volver a la lista</a>
+    </p>
+{% else %}
+    <p>Empleado no encontrado.</p>
+{% endif %}
+{% endblock %}

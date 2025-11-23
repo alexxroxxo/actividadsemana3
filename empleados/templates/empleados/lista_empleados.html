@@ -1,0 +1,58 @@
+{% extends 'empleados/base.html' %}
+
+{% block content %}
+<h2>Consultar Empleados por Cargo</h2>
+
+<form method="get">
+    <div class="form-group">
+        <label>Seleccionar Cargo:</label>
+        <select name="cargo">
+            <option value="">Todos los empleados</option>
+            {% for cargo in cargos %}
+                <option value="{{ cargo.id }}" {% if cargo_actual and cargo_actual.id == cargo.id %}selected{% endif %}>
+                    {{ cargo.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Buscar</button>
+</form>
+
+{% if cargo_actual %}
+    <h3>Empleados con cargo: {{ cargo_actual.nombre }}</h3>
+{% else %}
+    <h3>Todos los Empleados</h3>
+{% endif %}
+
+<p style="margin: 20px 0;">
+    <a href="/agregar-empleado/"><button>+ Agregar Empleado</button></a>
+    <a href="/agregar-cargo/"><button style="background: #28a745; margin-left: 10px;">+ Agregar Cargo</button></a>
+</p>
+
+{% if empleados %}
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Cédula</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Cargo</th>
+            <th>Ver</th>
+        </tr>
+        {% for empleado in empleados %}
+        <tr>
+            <td>{{ empleado.nombre }}</td>
+            <td>{{ empleado.apellido }}</td>
+            <td>{{ empleado.cedula }}</td>
+            <td>{{ empleado.email|default:"-" }}</td>
+            <td>{{ empleado.telefono|default:"-" }}</td>
+            <td>{{ empleado.cargo.nombre }}</td>
+            <td><a href="empleado/{{ empleado.id }}/">Ver detalles</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No hay empleados registrados. <a href="/agregar-empleado/">Agregar primer empleado</a></p>
+{% endif %}
+{% endblock %}
